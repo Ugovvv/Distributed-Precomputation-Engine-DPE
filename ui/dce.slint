@@ -1,0 +1,117 @@
+import { Button } from "std-widgets.slint";
+
+export component DceWindow inherits Window {
+    title: "DCE — Distributed Computing Engineering";
+    preferred-width: 1180px;
+    preferred-height: 760px;
+    min-width: 900px;
+    min-height: 600px;
+
+    in-out property <bool> dark: true;
+    in-out property <int> page: 0;
+    in property <string> headline: "DCE controller ready";
+    in property <string> status: "Scanning physical USB devices";
+    in property <string> primary-metric: "0";
+    in property <string> primary-label: "Authorized compute devices";
+    in property <string> content-title: "Dashboard";
+    in property <string> content-body: "";
+    callback select-page(int);
+    callback refresh();
+    callback toggle-theme();
+    callback request-close();
+
+    background: dark ? #0b111b : #f4f7fb;
+    default-font-family: "Inter, Noto Sans, sans-serif";
+
+    Rectangle {
+        background: dark ? #0b111b : #f4f7fb;
+        HorizontalLayout {
+            spacing: 0px;
+            Rectangle {
+                width: 238px;
+                background: dark ? #101a29 : #ffffff;
+                border-color: dark ? #223147 : #dde4ef;
+                border-width: 1px;
+                VerticalLayout {
+                    padding: 18px;
+                    spacing: 8px;
+                    Text { text: "DCE"; font-size: 28px; font-weight: 700; color: dark ? #e7f0ff : #142033; }
+                    Text { text: "Distributed Computing Engineering"; font-size: 11px; color: dark ? #89a0bd : #63738a; wrap: word-wrap; }
+                    Rectangle { height: 14px; }
+                    Nav { text: "Dashboard"; dark: root.dark; selected: page == 0; clicked => { root.select-page(0); } }
+                    Nav { text: "Devices"; dark: root.dark; selected: page == 1; clicked => { root.select-page(1); } }
+                    Nav { text: "Hardware"; dark: root.dark; selected: page == 2; clicked => { root.select-page(2); } }
+                    Nav { text: "Computation"; dark: root.dark; selected: page == 3; clicked => { root.select-page(3); } }
+                    Nav { text: "Precomputation"; dark: root.dark; selected: page == 4; clicked => { root.select-page(4); } }
+                    Nav { text: "Scheduler"; dark: root.dark; selected: page == 5; clicked => { root.select-page(5); } }
+                    Nav { text: "Benchmarks"; dark: root.dark; selected: page == 6; clicked => { root.select-page(6); } }
+                    Nav { text: "USB connections"; dark: root.dark; selected: page == 7; clicked => { root.select-page(7); } }
+                    Nav { text: "Agents"; dark: root.dark; selected: page == 8; clicked => { root.select-page(8); } }
+                    Nav { text: "Security"; dark: root.dark; selected: page == 9; clicked => { root.select-page(9); } }
+                    Nav { text: "Settings"; dark: root.dark; selected: page == 10; clicked => { root.select-page(10); } }
+                    Nav { text: "Logs & diagnostics"; dark: root.dark; selected: page == 11; clicked => { root.select-page(11); } }
+                    Rectangle { vertical-stretch: 1; }
+                    Text { text: "USB-first • no automatic network fallback"; color: dark ? #6f849e : #718198; font-size: 10px; wrap: word-wrap; }
+                }
+            }
+            Rectangle {
+                horizontal-stretch: 1;
+                background: dark ? #0b111b : #f4f7fb;
+                VerticalLayout {
+                    padding: 30px;
+                    spacing: 18px;
+                    HorizontalLayout {
+                        Text { text: content-title; font-size: 27px; font-weight: 700; color: dark ? #edf5ff : #142033; vertical-alignment: center; }
+                        Rectangle { horizontal-stretch: 1; }
+                        Button { text: dark ? "Light theme" : "Dark theme"; clicked => { root.toggle-theme(); } }
+                        Button { text: "Refresh"; clicked => { root.refresh(); } }
+                    }
+                    Rectangle {
+                        height: 104px;
+                        border-radius: 18px;
+                        background: dark ? #15263b : #e8f1ff;
+                        border-color: dark ? #274261 : #c9ddfb;
+                        border-width: 1px;
+                        HorizontalLayout {
+                            padding: 20px;
+                            VerticalLayout {
+                                Text { text: headline; font-size: 18px; font-weight: 600; color: dark ? #e8f3ff : #183a67; }
+                                Text { text: status; font-size: 12px; color: dark ? #a9c0da : #52739a; wrap: word-wrap; }
+                            }
+                            Rectangle { horizontal-stretch: 1; }
+                            VerticalLayout {
+                                Text { text: primary-metric; font-size: 30px; font-weight: 700; color: dark ? #76c6ff : #1267b3; horizontal-alignment: right; }
+                                Text { text: primary-label; font-size: 10px; color: dark ? #a9c0da : #52739a; horizontal-alignment: right; }
+                            }
+                        }
+                    }
+                    Rectangle {
+                        vertical-stretch: 1;
+                        border-radius: 18px;
+                        background: dark ? #101a29 : #ffffff;
+                        border-color: dark ? #223147 : #dde4ef;
+                        border-width: 1px;
+                        VerticalLayout {
+                            padding: 24px;
+                            Text { text: content-body; wrap: word-wrap; color: dark ? #c4d2e3 : #40526b; font-size: 14px; }
+                            Rectangle { vertical-stretch: 1; }
+                            Text { text: "Data marked unavailable is never synthesized by DCE."; color: dark ? #7088a3 : #78889a; font-size: 11px; }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+component Nav inherits Rectangle {
+    in property <string> text;
+    in property <bool> selected;
+    in property <bool> dark;
+    callback clicked();
+    height: 31px;
+    border-radius: 8px;
+    background: selected ? (root.dark ? #1c3856 : #dcecff) : #00000000;
+    Text { x: 11px; vertical-alignment: center; text: root.text; color: selected ? (root.dark ? #e9f5ff : #164b84) : (root.dark ? #a5b9d0 : #566981); font-size: 12px; }
+    TouchArea { clicked => { parent.clicked(); } }
+}

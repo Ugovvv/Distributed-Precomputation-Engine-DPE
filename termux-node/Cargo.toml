@@ -1,0 +1,23 @@
+[package]
+name = "dce-node"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+description = "Native DCE Termux node"
+
+[[bin]]
+name = "dce-node"
+path = "src/main.rs"
+
+[dependencies]
+hmac = "0.12"
+openssl = "0.10"
+sha2 = "0.10"
+
+[build-dependencies]
+cc = "1.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
