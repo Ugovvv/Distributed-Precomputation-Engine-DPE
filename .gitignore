@@ -1,0 +1,16 @@
+# Rust
+target/
+**/target/
+
+# Gradle / Android
+.gradle/
+**/.gradle/
+**/build/
+
+# IDE
+.idea/
+.vscode/
+
+# Temporários
+*.log
+.DS_Store
